@@ -1,1 +1,1 @@
-Welcome to the visin-gchart wiki!
+Welcome to the visin-gcharts wiki!
