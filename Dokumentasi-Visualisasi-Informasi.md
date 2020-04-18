@@ -153,3 +153,28 @@ Algoritma diatas kita konversi dalam PHP:
 
 1. Update file ```controllers/Visin.php```:
 
+![24](https://user-images.githubusercontent.com/55940240/79641475-5d7be900-81ca-11ea-9a6d-f5db6838a9ae.PNG)
+![25](https://user-images.githubusercontent.com/55940240/79641476-5ead1600-81ca-11ea-8458-7d43aed433ff.PNG)
+
+2. Selanjutnya, update juga file ```views/visin.php```:
+
+![26](https://user-images.githubusercontent.com/55940240/79641584-062a4880-81cb-11ea-81a7-f7c6ec0f40a9.PNG)
+
+3. Tampilan yang dihasilkan dari program diatas :
+
+![27](https://user-images.githubusercontent.com/55940240/79641611-383baa80-81cb-11ea-9d17-740e903a0983.PNG)
+
+**Data Penjualan Berdasarkan Penjualan di Tahun 2019-2020**
+
+1. Update file ```controllers/Visin.php```:
+
+![28](https://user-images.githubusercontent.com/55940240/79641781-2eff0d80-81cc-11ea-9423-3d5fc8712071.PNG)
+![29](https://user-images.githubusercontent.com/55940240/79641783-30c8d100-81cc-11ea-840d-d065850a2a48.PNG)
+
+2. Selanjutnya, update juga file ```views/visin.php```:
+
+![31](https://user-images.githubusercontent.com/55940240/79641814-59e96180-81cc-11ea-8149-360bd4a48c5e.PNG)
+
+3. Tampilan yang dihasilkan dari program diatas :
+
+![30](https://user-images.githubusercontent.com/55940240/79641785-31616780-81cc-11ea-9c66-d4df59842859.PNG)
