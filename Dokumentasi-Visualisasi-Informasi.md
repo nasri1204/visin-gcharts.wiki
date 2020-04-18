@@ -1,4 +1,4 @@
-**Visualisasi Informasi**
+*Visualisasi Informasi*
 
 Visualisasi data merupakan representasi visual dan teknik interaksi dengan memanfaatkan indera penglihatan manusia yang diolah dalam pikiran sehingga memungkinkan pengguna dapat melihat, menjelajahi, dan memahami sejumlah besar informasi sekaligus. Visualisasi informasi membantu pengguna untuk memperoleh pengetahuan melalui berbagai macam variabel data yang disajikan dalam bentuk grafis.
 
@@ -28,8 +28,6 @@ Codeigniter merupakan perangkat lunak dengan sumber daya terbuka (open source) y
 
 3. Pastikan Xampp sudah berjalan dan akses melalui browser ke alamat localhost/visin-gcharts.
 
-![2](https://user-images.githubusercontent.com/55940240/79639809-8ac39980-81c0-11ea-94f5-d811b01585c5.PNG)
-
 **Instalasi Uikit**
 
 Uikit merupakan framework User Interface (UI) yang akan kita gunakan untuk membuat elemen-elemen desain seperti card dan layout. Uikit menyediakan file CSS dan Javascript yang dapat kita integrasikan pada project Codeigniter. Berikut ini adalah langkah untuk mengintegrasikan Uikit kedalam Codeigniter:
@@ -39,6 +37,7 @@ Uikit merupakan framework User Interface (UI) yang akan kita gunakan untuk membu
 2. Buat folder pada proyek Codeigniter dengan nama vendor. Simpan folder CSS dan JS dari Uikit kedalam folder ```vendor/uikit/```.
 
 3. Setelah itu menambah helper url di autoload agar fungsi-fungsi berkaitan dengan URL dan URI dapat berfungsi seperti ```base_url()```.
+![2](https://user-images.githubusercontent.com/55940240/79639809-8ac39980-81c0-11ea-94f5-d811b01585c5.PNG)
 
 4. Buat file ``` application/views/visin.php ``` dan isi dengan kode berikut:
 ![3](https://user-images.githubusercontent.com/55940240/79639927-379e1680-81c1-11ea-94a8-6c49177b04b6.PNG)
@@ -47,14 +46,63 @@ Uikit merupakan framework User Interface (UI) yang akan kita gunakan untuk membu
 ![3](https://user-images.githubusercontent.com/55940240/79639480-be9dbf80-81be-11ea-8b69-6c09e803d5dc.PNG)
 
 6. Update file ``` application/config/routes.php ```. Cari baris kode yang berisi ``` $route['default_controller'] = 'welcome'; ``` dan ganti menjadi ``` $route['default_controller'] = 'visin'; ```. Ini akan membuat default controller mengarah ke Visin.php sehingga saat diakses melalui ``` browser localhost/visin-gcharts ``` maka akan mengarah ke halaman visin.
+![5](https://user-images.githubusercontent.com/55940240/79640054-0eca5100-81c2-11ea-9a12-01731efdb252.PNG)
+
+7. Kemudian buka ```localhost/visin-gcharts``` hasilnya akan seperti dibawah ini:
+![6](https://user-images.githubusercontent.com/55940240/79640128-6cf73400-81c2-11ea-80e6-e3daa8ee11df.PNG)
 
 **Instalasi Google Charts**
 
 Google Charts merupakan framework visualisasi data. Berisi grafik-grafik yang dapat digunakan secara mudah untuk memvisualkan data. Google Charts tidak menyediakan file-file yang harus disimpan dalam file lokal kita, tapi menyediakan tautan librari yang dapat diintegrasikan kedalam proyek Codeigniter. Ikuti langkah berikut untuk memasang Google Charts kedalam Codeigniter.
+
 1. Lampirkan tautan librari Javascript pada elemen head. Update file ``` application/views/visin.php ```:
 ![4](https://user-images.githubusercontent.com/55940240/79639603-6d420000-81bf-11ea-9191-1a71dc4c134f.PNG)
 
 2. Buat sample grafik berikut ini untuk memeriksa apakah librari sudah berhasil diintegrasikan kedalam Codeigniter. Update file ``` application/views/visin.php ```:
+![7](https://user-images.githubusercontent.com/55940240/79640165-a891fe00-81c2-11ea-8942-304a4c695d00.PNG)
 
+3. Akses melalui ```localhost/visin-gcharts```. Yups! Visualisasi pertama kita berhasil ditampilkan:
+![8](https://user-images.githubusercontent.com/55940240/79640189-d1b28e80-81c2-11ea-9c71-ea8e63689937.PNG)
 
+**Menyiapkan Data dalam File JSON**
 
+Studi kasus ini adalah menggunakan sumber data dari file JSON. Anda dapat memperoleh data tersebut di repostori [Github](https://github.com/faridsurya/dataset). Untuk menggunakan file JSON tersebut pada project Codeigniter, buat folder pada proyek Codeigniter ```visin-gcharts/assets``` dan letakkan file json di dalamnya.
+
+**Membaca File JSON**
+
+1. Update file application/controllers/Visin.php menjadi seperti berikut ini:
+![9](https://user-images.githubusercontent.com/55940240/79640286-530a2100-81c3-11ea-80ca-ad8cc23dc579.PNG)
+
+2. Untuk sementara kode ```$this->load->view('visin');``` dinonaktifkan terlebih dahulu untuk memeriksa apakah file json sudah berhasil dibaca. Pembacaan file json tersebut menggunakan fungsi ```file_get_contens()```. Buka browser utuk memastikan file berhasil terbaca.
+![10](https://user-images.githubusercontent.com/55940240/79640314-82b92900-81c3-11ea-9258-b2e29b7b7986.PNG)
+
+*Menentukan Layout Visualisasi*
+
+Update file ```visin.php``` menjadi seperti kode berikut:
+![11](https://user-images.githubusercontent.com/55940240/79640381-f22f1880-81c3-11ea-8c75-d9aa604d4122.PNG)
+
+*Data Penjualan Berdasarkan Region*
+
+**Algoritma Konversi**
+Berdasarkan format data json yang ada, kita perlu untuk mengkonversi sehingga menjadi tabulasi yang diharapkan. Ikuti algoritma berikut untuk membuatnya:
+
+1. Buatlah variabel array C.
+2. Lakukan perulangan untuk setiap data.
+3. Jika belum terdapat region yang sama didalam C simpan variabel region dan unit.
+4. Jika terdapat region yang sama dalam C maka jumlahkan unit.
+
+Algoritma diatas kita konversi dalam PHP:
+![12](https://user-images.githubusercontent.com/55940240/79640501-87321180-81c4-11ea-9a3a-6d3cbb2e2f52.PNG)
+
+**Visualisasi**
+
+1. Jika format data sudah sesuai maka selanjutnya adalah memvisualkan data menggunakan Google Charts. Pertama, pastikan kode pada file ```controllers/Visin.php``` adalah seperti berikut:
+![13](https://user-images.githubusercontent.com/55940240/79640578-e5f78b00-81c4-11ea-843b-271404b321e6.PNG)
+
+2. Selanjutnya update kode Javascript yang ada pada file ```view/visin.php``` menjadi seperti berikut ini:
+![14](https://user-images.githubusercontent.com/55940240/79640619-13dccf80-81c5-11ea-8a62-f1ea5f08cf58.PNG)
+
+3. Jalankan browser maka akan terlihat tampilan seperti berikut:
+![15](https://user-images.githubusercontent.com/55940240/79640655-41c21400-81c5-11ea-8cde-09ae3fa3eb6b.PNG)
+
+*Data Penjualan Berdasarkan Sales*
