@@ -1,4 +1,4 @@
-*Visualisasi Informasi*
+**Visualisasi Informasi**
 
 Visualisasi data merupakan representasi visual dan teknik interaksi dengan memanfaatkan indera penglihatan manusia yang diolah dalam pikiran sehingga memungkinkan pengguna dapat melihat, menjelajahi, dan memahami sejumlah besar informasi sekaligus. Visualisasi informasi membantu pengguna untuk memperoleh pengetahuan melalui berbagai macam variabel data yang disajikan dalam bentuk grafis.
 
@@ -76,12 +76,12 @@ Studi kasus ini adalah menggunakan sumber data dari file JSON. Anda dapat memper
 2. Untuk sementara kode ```$this->load->view('visin');``` dinonaktifkan terlebih dahulu untuk memeriksa apakah file json sudah berhasil dibaca. Pembacaan file json tersebut menggunakan fungsi ```file_get_contens()```. Buka browser utuk memastikan file berhasil terbaca.
 ![10](https://user-images.githubusercontent.com/55940240/79640314-82b92900-81c3-11ea-9258-b2e29b7b7986.PNG)
 
-*Menentukan Layout Visualisasi*
+**Menentukan Layout Visualisasi**
 
 Update file ```visin.php``` menjadi seperti kode berikut:
 ![11](https://user-images.githubusercontent.com/55940240/79640381-f22f1880-81c3-11ea-8c75-d9aa604d4122.PNG)
 
-*Data Penjualan Berdasarkan Region*
+**Data Penjualan Berdasarkan Region**
 
 **Algoritma Konversi**
 Berdasarkan format data json yang ada, kita perlu untuk mengkonversi sehingga menjadi tabulasi yang diharapkan. Ikuti algoritma berikut untuk membuatnya:
@@ -105,4 +105,19 @@ Algoritma diatas kita konversi dalam PHP:
 3. Jalankan browser maka akan terlihat tampilan seperti berikut:
 ![15](https://user-images.githubusercontent.com/55940240/79640655-41c21400-81c5-11ea-8cde-09ae3fa3eb6b.PNG)
 
-*Data Penjualan Berdasarkan Sales*
+**Data Penjualan Berdasarkan Sales**
+
+1. Untuk membuat visualisasi penjualan berdasarkan sales, update file ```controllers/Visin.php``` sehigga menjadi seperti berikut:
+![16](https://user-images.githubusercontent.com/55940240/79640757-e2b0cf00-81c5-11ea-91a0-3d8be03a05e1.PNG)
+
+2. Update juga file ```view/visin.php``` menjadi seperti kode berikut:
+![17](https://user-images.githubusercontent.com/55940240/79640811-36bbb380-81c6-11ea-92bb-2c3d86fa1681.PNG)
+
+3. Perubahan kode-kode diatas akan menghasilkan tampilan sebagai berikut:
+![18](https://user-images.githubusercontent.com/55940240/79640821-4d620a80-81c6-11ea-9c51-0bd45dd41b91.PNG)
+
+**Data Penjualan Berdasarkan Produk**
+
+1. Update file ```controllers/Visin.php```:
+
+
