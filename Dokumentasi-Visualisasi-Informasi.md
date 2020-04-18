@@ -18,15 +18,24 @@ Framework yang digunakan pada visualisasi data ini adalah:
 * Uikit v3.4.0 (UI Framework)
 * Google Charts (Visualization Framework)
 
-Instalasi Codeigniter
+**Instalasi Codeigniter**
 
 Codeigniter merupakan perangkat lunak dengan sumber daya terbuka (open source) yang dapat digunakan oleh pengembang dalam membangun aplikasi berbasis server menggunakan bahasa PHP. Codeigniter dapat diperoleh dengan cara mengunduh di website resminya. Instalasi codeigniter dilakukan dengan cara:
 
 1. Unduh file master Codeigniter v3.1.11
 
-1. Extrak file CI dan letakkan folder CI pada folder htdocs Xampp. Nama folder yang kita gunakan adalah visin-gcharts.
+2. Extrak file CI dan letakkan folder CI pada folder htdocs Xampp. Nama folder yang kita gunakan adalah visin-gcharts.
 
-1. Pastikan Xampp sudah berjalan dan akses melalui browser ke alamat localhost/visin-gcharts.
+3. Pastikan Xampp sudah berjalan dan akses melalui browser ke alamat localhost/visin-gcharts.
+
+**Instalasi Uikit**
+
+Uikit merupakan framework User Interface (UI) yang akan kita gunakan untuk membuat elemen-elemen desain seperti card dan layout. Uikit menyediakan file CSS dan Javascript yang dapat kita integrasikan pada project Codeigniter. Berikut ini adalah langkah untuk mengintegrasikan Uikit kedalam Codeigniter:
+
+1. Unduh Uikit dari web resmi. Versi yang kita gunakan adalah Uikit Versi 3.
+2. Buat folder pada proyek Codeigniter dengan nama vendor. Simpan folder CSS dan JS dari Uikit kedalam folder vendor/uikit/.
+3. Buka file application/config/autoload.php dan cari baris kode $autoload['helper']=array(). Update menjadi $autoload['helper']=array('url') agar fungsi-fungsi berkaitan dengan URL dan URI dapat berfungsi seperti base_url().
+4. Buat file application/views/visin.php dan isi dengan kode berikut
 
 
 
